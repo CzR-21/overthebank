@@ -94,22 +94,40 @@ regionPrimary.addEventListener('change', function() {
 
 // ── BASE TILE LAYERS ───────────────────────────────────────
 
-// Nautical - NOAA Raster Nautical Chart (dark style, blue contours)
-const nautical = L.tileLayer(
-  'https://tileservice.charts.noaa.gov/tiles/50000_1/{z}/{x}/{y}.png',
-  { attribution: 'NOAA Nautical Charts', maxZoom: 18, opacity: 1 }
+// Nautical - NOAA ENC Chart Display Service (traditional paper chart style)
+const nautical = L.tileLayer.wms(
+  'https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/ENCOnline/MapServer/exts/MaritimeChartService/WMSServer',
+  {
+    layers: '0,1,2,3,4,5,6,7',
+    format: 'image/png',
+    transparent: true,
+    attribution: 'NOAA ENC Charts',
+    maxZoom: 18
+  }
 );
 
-// Sonar - NOAA ENC (dense contours, maximum detail)
-const sonar = L.tileLayer(
-  'https://tileservice.charts.noaa.gov/tiles/ENC_ROOT/{z}/{x}/{y}.png',
-  { attribution: 'NOAA ENC Charts', maxZoom: 18, opacity: 1 }
+// Sonar - NOAA ENC High Detail
+const sonar = L.tileLayer.wms(
+  'https://gis.charttools.noaa.gov/arcgis/rest/services/MCS/ENCOnline/MapServer/exts/MaritimeChartService/WMSServer',
+  {
+    layers: '0,1,2,3,4,5,6,7',
+    format: 'image/png',
+    transparent: true,
+    attribution: 'NOAA ENC Charts',
+    maxZoom: 18
+  }
 );
 
-// US Gov - NOAA depth soundings (individual depths, bottom composition)
-const usgov = L.tileLayer(
-  'https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',
-  { attribution: 'NOAA US Gov Chart', maxZoom: 18, opacity: 1 }
+// US Gov - NOAA RNC Raster Chart
+const usgov = L.tileLayer.wms(
+  'https://seamlessrnc.nauticalcharts.noaa.gov/arcgis/services/RNC/NOAA_RNC/ImageServer/WMSServer',
+  {
+    layers: '0',
+    format: 'image/png',
+    transparent: true,
+    attribution: 'NOAA RNC',
+    maxZoom: 18
+  }
 );
 
 // ── OVERLAY LAYERS ─────────────────────────────────────────
