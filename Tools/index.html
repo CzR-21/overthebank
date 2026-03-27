@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Over The Bank — Fishing Tools</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-text">OVER THE BANK</span>
+        <span class="logo-sub">FISHING CHARTS</span>
+      </div>
+    </header>
+
+    <!-- CONTROLS BAR -->
+<div class="controls-bar">
+
+  <!-- REGION -->
+<div class="control-group">
+  <span class="control-label">REGION</span>
+  <select class="region-select" id="region-primary">
+    <option value="">Select Area</option>
+    <option value="california">California</option>
+    <option value="baja">Baja California</option>
+  </select>
+  <select class="region-select" id="region-secondary" style="display:none;">
+    <option value="">Select Region</option>
+  </select>
+</div>
+
+  <div class="controls-divider"></div>
+
+  <!-- TOOLS -->
+  <div class="control-group">
+    <span class="control-label">TOOLS</span>
+    <button class="tool-btn active" id="btn-chart">Chart Explorer</button>
+    <button class="tool-btn" id="btn-conditions">Water Conditions</button>
+  </div>
+
+  <div class="controls-divider"></div>
+
+  <!-- CHART EXPLORER FEATURES - shown by default -->
+<div class="control-group" id="chart-features">
+  <span class="control-label">CHART LAYER</span>
+  <button class="layer-btn base-btn active">US Gov</button>
+  <button class="layer-btn base-btn">Nautical</button>
+  <button class="layer-btn base-btn">Sonar</button>
+  <div class="controls-divider"></div>
+  <span class="control-label">OVERLAY</span>
+  <button class="layer-btn overlay-btn active">No Overlay</button>
+  <button class="layer-btn overlay-btn">Satellite Imagery</button>
+  <button class="layer-btn overlay-btn">Relief Shading</button>
+  <button class="layer-btn overlay-btn">Sonar Imagery</button>
+</div>
+
+<!-- WATER CONDITIONS FEATURES - hidden by default -->
+<div class="control-group" id="conditions-features" style="display:none;">
+  <span class="control-label">WATER TEMP</span>
+  <button class="layer-btn temp-btn active">Cloud Free SST</button>
+  <button class="layer-btn temp-btn">3 Day SST</button>
+  <button class="layer-btn temp-btn">High Def SST</button>
+  <div class="controls-divider"></div>
+  <span class="control-label">WATER COLOR</span>
+  <button class="layer-btn color-btn">3 Day Chlorophyll</button>
+  <button class="layer-btn color-btn">1 Day Composite</button>
+  <button class="layer-btn color-btn">High Def Chlorophyll</button>
+</div>
+
+</div>
+
+    <!-- MAIN CONTENT -->
+    <div class="dashboard">
+      <div class="map-container" id="map"></div>
+      <div class="sidebar">Sidebar goes here</div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
